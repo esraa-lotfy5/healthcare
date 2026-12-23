@@ -30,9 +30,17 @@ patient health data: treat every row as sensitive.
   only, so `Error`s (bugs) crash loudly. Data sources call the SDK inside
   `guard` and return `Result`; nothing above them sees SDK exceptions.
 - `core/network/secure_session_storage.dart`: `LocalStorage` on secure storage.
-- `core/network/supabase_initializer.dart`: `SupabaseInitializer.initialize()`
-  plus `SupabaseConfig` validation. `supabase_provider.dart`:
-  `supabaseClientProvider`. Override it in tests.
+- `core/network/supabase_provider.dart`: `supabaseClientProvider`. Override it
+  in tests.
+
+## App configuration and start-up (`lib/core/config/app_config.dart`)
+- The single place for configuration and start-up. `main()` awaits
+  `AppConfig.initialize()`, then calls `runApp(ProviderScope(...))`.
+- `AppConfig.initialize()` calls `WidgetsFlutterBinding.ensureInitialized()`,
+  then `SupabaseInitializer.initialize()`. Add future start-up steps (Firebase,
+  notifications) here, not in `main.dart`.
+- `SupabaseConfig` validates the URL and key; `SupabaseInitializer` sets up
+  Supabase with `SecureSessionStorage`.
 
 ## Rules
 - URL and publishable key come from `--dart-define-from-file=env.json`

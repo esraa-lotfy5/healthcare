@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:healthcare/core/network/supabase_initializer.dart';
+import 'package:healthcare/core/config/app_config.dart';
 
 /// Builds an unsigned JWT-shaped string whose payload has the given [role].
 String jwtWithRole(String role) {

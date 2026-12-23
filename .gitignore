@@ -44,5 +44,5 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
-# Supabase environment (real URL and key). Commit env.json instead.
+# Supabase environment (real URL and key). Commit env.example.json instead.
 env.json

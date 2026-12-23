@@ -1,8 +1,15 @@
+/// The single place for app configuration and start-up.
+///
+/// `main()` awaits [AppConfig.initialize] before `runApp`. Future start-up
+/// steps (Firebase, notifications) belong in [AppConfig.initialize] too.
+library;
+
 import 'dart:convert';
 
+import 'package:flutter/widgets.dart' show WidgetsFlutterBinding;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import 'secure_session_storage.dart';
+import '../network/secure_session_storage.dart';
 
 /// Supabase connection settings, read from `--dart-define-from-file=env.json`.
 final class SupabaseConfig {
@@ -95,5 +102,18 @@ abstract final class SupabaseInitializer {
       ),
       debug: false,
     );
+  }
+}
+
+/// Runs every start-up step, in order, before the first frame.
+abstract final class AppConfig {
+  /// Binds Flutter to the engine, then initializes Supabase.
+  ///
+  /// The binding must exist first because plugins (secure storage) use
+  /// platform channels. Throws a [StateError] when the Supabase config from
+  /// `env.json` is missing or invalid.
+  static Future<void> initialize() async {
+    WidgetsFlutterBinding.ensureInitialized();
+    await SupabaseInitializer.initialize();
   }
 }

@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-void main() {
-  runApp(const MyApp());
+import 'core/config/app_config.dart';
+
+/// Runs app start-up, then shows the app inside a Riverpod [ProviderScope].
+Future<void> main() async {
+  await AppConfig.initialize();
+  runApp(const ProviderScope(child: MyApp()));
 }
 
 class MyApp extends StatelessWidget {
